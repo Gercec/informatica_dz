@@ -127,56 +127,8 @@ def task_15():
     for i in range(1, n + 1):
         print("*" * i)
 
-
-TASKS = {
-    1: task_1,
-    2: task_2,
-    3: task_3,
-    4: task_4,
-    5: task_5,
-    6: task_6,
-    7: task_7,
-    8: task_8,
-    9: task_9,
-    10: task_10,
-    11: task_11,
-    12: task_12,
-    13: task_13,
-    14: task_14,
-    15: task_15,
-}
-
-
-def run_task(number):
-    task = TASKS[number]
-    print(f"\n=== {task.__doc__} ===")
-    task()
-
-
-def run_all():
-    for number in TASKS:
-        run_task(number)
-
-
-def menu():
-    while True:
-        print("\nСписок задач:")
-        for task in TASKS.values():
-            print(f"  {task.__doc__}")
-        print("  all - выполнить все задачи")
-        print("  0 - выход")
-
-        choice = input("Номер задачи: ").strip().lower()
-
-        if choice == "0":
-            break
-        elif choice == "all":
-            run_all()
-        elif choice.isdigit() and int(choice) in TASKS:
-            run_task(int(choice))
-        else:
-            print("Нет такой задачи, попробуйте ещё раз.")
-
-
-if __name__ == "__main__":
-    menu()
+def all_tasks():
+    for number in range(1, 16):
+        task = globals()[f"task_{number}"]
+        print(f"\n=== {task.__doc__} ===")
+        task()
